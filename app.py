@@ -5,6 +5,15 @@ import nltk
 from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
 
+@st.cache_resource
+def download_nltk_data():
+    nltk.download("punkt_tab")
+    nltk.download("punkt")
+    nltk.download("stopwords")
+
+download_nltk_data()
+
+
 # -------------------- Page Config -------------------- #
 st.set_page_config(
     page_title="AI Spam Detector",
